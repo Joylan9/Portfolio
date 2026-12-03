@@ -2,6 +2,12 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata, Viewport } from "next";
 import localFont from 'next/font/local';
 import "./globals.css";
+import { HOME_KEYWORDS } from "./lib/keywords";
+import { SITE_URL } from "./lib/site";
+
+const HOME_TITLE = "Joylan Dsouza — Full-Stack Developer Portfolio, Udupi";
+const HOME_DESCRIPTION =
+  "Interactive 3D portfolio of Joylan Dsouza, full-stack software engineer in Udupi & Mangalore, India: Next.js, Node.js and AI projects, experience, resume.";
 
 const soriaFont = localFont({
   src: "../public/soria-font.ttf",
@@ -14,11 +20,17 @@ const vercettiFont = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://example.com/'),
-  title: "Joylan Dsouza ✌️",
-  description: "Full-Stack Developer & AI Enthusiast. B.E. in Computer Science & Engineering graduate building scalable web applications and AI-powered solutions.",
-  keywords: "Joylan Dsouza, Full-Stack Developer, React Developer, Node.js, Express.js, MongoDB, FastAPI, Python, AI Developer, Three.js, Web Development, TypeScript, Portfolio",
-  authors: [{ name: "Joylan Dsouza" }],
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: HOME_TITLE,
+    template: "%s · Joylan Dsouza",
+  },
+  description: HOME_DESCRIPTION,
+  keywords: HOME_KEYWORDS,
+  category: "technology",
+  applicationName: "Joylan Dsouza Portfolio",
+  alternates: { canonical: "/" },
+  authors: [{ name: "Joylan Dsouza", url: SITE_URL }],
   creator: "Joylan Dsouza",
   publisher: "Joylan Dsouza",
   formatDetection: {
@@ -37,16 +49,25 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Joylan Dsouza - Full-Stack Developer",
-    description: "Full-Stack Developer & AI Enthusiast. Building scalable web applications and AI-powered solutions.",
-    siteName: "Joylan Dsouza's Portfolio",
-    locale: "en_US",
-    type: "website",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: "/",
+    siteName: "Joylan Dsouza",
+    locale: "en_IN",
+    type: "profile",
+    firstName: "Joylan",
+    lastName: "Dsouza",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Joylan Dsouza - Developer",
-    description: "Full-Stack Developer & AI Enthusiast. Building scalable web applications and AI-powered solutions.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+  },
+  icons: {
+    icon: [
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    ],
   },
 };
 

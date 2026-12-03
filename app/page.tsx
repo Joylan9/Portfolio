@@ -1,20 +1,16 @@
-'use client';
-
-import CanvasLoader from "./components/common/CanvasLoader";
-import ScrollWrapper from "./components/common/ScrollWrapper";
-import Experience from "./components/experience";
-import Footer from "./components/footer";
-import Hero from "./components/hero";
+import HomeCanvas from "./components/HomeCanvas";
+import SeoContent from "./components/seo/SeoContent";
+import SiteNav from "./components/seo/SiteNav";
+import JsonLd, { personNode, profilePageNode, websiteNode } from "./components/seo/JsonLd";
 
 const Home = () => {
   return (
-    <CanvasLoader>
-      <ScrollWrapper>
-        <Hero/>
-        <Experience/>
-        <Footer/>
-      </ScrollWrapper>
-    </CanvasLoader>
+    <>
+      <JsonLd graph={[websiteNode, personNode, profilePageNode('/')]} />
+      <SiteNav />
+      <HomeCanvas />
+      <SeoContent />
+    </>
   );
 };
 export default Home;
