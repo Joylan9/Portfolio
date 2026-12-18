@@ -9,6 +9,7 @@ import { isMobile } from "react-device-detect";
 
 import { useThemeStore } from "@stores";
 
+import PageScrollGate from "./PageScrollGate";
 import Preloader from "./Preloader";
 import ProgressLoader from "./ProgressLoader";
 import { ScrollHint } from "./ScrollHint";
@@ -78,6 +79,7 @@ const CanvasLoader = (props: { children: React.ReactNode }) => {
             <ScrollControls pages={PAGES} damping={0.4} maxSpeed={1} distance={1} style={{ zIndex: 1 }}>
               {props.children}
               <Preloader />
+              <PageScrollGate />
             </ScrollControls>
 
             <Preload all />

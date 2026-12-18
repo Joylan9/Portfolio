@@ -23,10 +23,9 @@ const Links = ({ links }: { links: { label: string; url: string }[] }) => (
 const HireCta = ({ scrollEl }: { scrollEl: HTMLDivElement }) => {
   const toForm = () => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // The form is a normal section below the 3D scroll.
-    document.getElementById('hire')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-    // Land the 3D scroll at its end too, so scrolling back up shows EXPERIENCE.
+    // Finish the 3D scroll first (this unlocks the page), then move the page to the form.
     scrollEl.scrollTo({ top: scrollEl.scrollHeight });
+    document.getElementById('hire')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   };
   return (
     <div className="flex flex-col items-start gap-4 whitespace-nowrap">
