@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: absoluteUrl('/'), lastModified, changeFrequency: 'monthly', priority: 1 },
     { url: absoluteUrl('/about'), lastModified, changeFrequency: 'monthly', priority: 0.9 },
+    { url: absoluteUrl('/hire'), lastModified, changeFrequency: 'monthly', priority: 0.9 },
     { url: absoluteUrl('/projects'), lastModified, changeFrequency: 'monthly', priority: 0.8 },
     ...PROJECT_ENTRIES.map((p) => ({
       url: absoluteUrl(p.path),

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { isMobile } from "react-device-detect";
 import * as THREE from "three";
 import { FOOTER_LINKS } from "../../constants";
+import { post, STORY_DEPTH } from "../../constants/timeline";
 import { FooterLink } from "../../types";
 
 const FooterLinkItem = ({ link }: { link: FooterLink }) => {
@@ -89,7 +90,7 @@ const Footer = () => {
   const data = useScroll();
 
   useFrame(() => {
-    const d = data.range(0.8, 0.2);
+    const d = data.range(...post(0.8, 0.2));
     if (groupRef.current) {
       groupRef.current.visible = d > 0;
     }
@@ -106,7 +107,7 @@ const Footer = () => {
   };
 
   return (
-    <group position={[0, -44, 18]} rotation={[-Math.PI / 2, 0, 0]} ref={groupRef}>
+    <group position={[0, -44 + STORY_DEPTH, 18]} rotation={[-Math.PI / 2, 0, 0]} ref={groupRef}>
       <group position={[isMobile ? -2.5 : -4, 0, 0]}>
         { getLinks() }
       </group>

@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { isMobile } from "react-device-detect";
 import * as THREE from "three";
 import { usePortalStore } from "@stores";
+import { STORY_DEPTH } from "../../../constants/timeline";
 import { Wanderer } from "../../models/Wanderer";
 import ProjectsCarousel from "./ProjectsCarousel";
 import { TouchPanControls } from "./TouchPanControls";
@@ -19,9 +20,9 @@ const Projects = () => {
     data.el.style.overflow = isActive ? 'hidden' : 'auto';
     if (isActive) {
       if (isMobile) {
-        gsap.to(camera.position, { z: 11.5, y: -39, x: 1, duration: 1 });
+        gsap.to(camera.position, { z: 11.5, y: -39 + STORY_DEPTH, x: 1, duration: 1 });
       } else {
-        gsap.to(camera.position, { y: -39, x: 2, duration: 1 });
+        gsap.to(camera.position, { y: -39 + STORY_DEPTH, x: 2, duration: 1 });
       }
     }
   }, [isActive]);

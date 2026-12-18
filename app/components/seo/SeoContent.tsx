@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HIRE, STORY } from "../../constants/story";
 import { WORK_TIMELINE } from "../../constants/work";
 import { FAQ, PERSON, PROJECT_ENTRIES, RESUME_PATH, SERVICES } from "../../lib/site";
 
@@ -9,6 +10,14 @@ const SeoContent = () => (
     <h1>{PERSON.name} — Portfolio of a {PERSON.tagline}</h1>
     <p>Hi, I am Joylan. {PERSON.summary}</p>
     <p>Also known as {PERSON.nicknames.join(', ')} · GitHub Joylan9.</p>
+
+    {STORY.map((c) => (
+      <section key={c.id}>
+        <h2>{c.title}</h2>
+        {c.body.map((b) => <p key={b}>{b}</p>)}
+        {c.links?.map((l) => <p key={l.url}><a href={l.url}>{l.label}</a></p>)}
+      </section>
+    ))}
 
     <section>
       <h2>What Joylan Dsouza does</h2>
@@ -61,6 +70,8 @@ const SeoContent = () => (
         ))}
         <li><a href={RESUME_PATH}>Resume (PDF)</a></li>
         <li><Link href="/about">About Joylan Dsouza</Link></li>
+        <li><Link href="/projects">Projects by Joylan Dsouza</Link></li>
+        <li><Link href="/hire">{HIRE.title} Hire Joylan for freelance work</Link></li>
       </ul>
     </section>
   </main>

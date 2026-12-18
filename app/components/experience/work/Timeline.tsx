@@ -7,6 +7,7 @@ import { isMobile } from "react-device-detect";
 import * as THREE from "three";
 
 import { WORK_TIMELINE } from "@constants";
+import { STORY_DEPTH } from "../../../constants/timeline";
 import { WorkTimelinePoint } from "@types";
 
 /**
@@ -151,7 +152,7 @@ const Timeline = ({ progress }: { progress: number }) => {
       const active = timeline[Math.round(progress * (timeline.length - 1))];
       const cardShift = isMobile ? (active.position === 'left' ? -1 : 1) * MOBILE_CARD_SHIFT : 0;
       camera.position.x = THREE.MathUtils.damp(camera.position.x, (isMobile ? -1 : -2) + position.x + cardShift, 4, delta);
-      camera.position.y = THREE.MathUtils.damp(camera.position.y, -39 + position.z, 4, delta);
+      camera.position.y = THREE.MathUtils.damp(camera.position.y, -39 + STORY_DEPTH + position.z, 4, delta);
       camera.position.z = THREE.MathUtils.damp(camera.position.z, 13 - position.y, 4, delta);
     }
   });

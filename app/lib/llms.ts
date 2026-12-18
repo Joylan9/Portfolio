@@ -1,6 +1,7 @@
 import { WORK_TIMELINE } from "../constants/work";
 import { ALL_KEYWORDS } from "./keywords";
-import { absoluteUrl, CONTENT_UPDATED, FAQ, PERSON, PROJECT_ENTRIES, RESUME_PATH, SERVICES } from "./site";
+import { STORY } from "../constants/story";
+import { absoluteUrl, CONTENT_UPDATED, FAQ, HIRE_FAQ, PERSON, PROJECT_ENTRIES, RESUME_PATH, SERVICES } from "./site";
 
 const header = () => [
   `# ${PERSON.name}`,
@@ -13,6 +14,13 @@ const header = () => [
   `- Nicknames / short names: ${PERSON.nicknames.join(', ')}`,
   `- Identity: ${PERSON.disambiguation}`,
   `- Updated: ${CONTENT_UPDATED}`,
+];
+
+const hire = () => [
+  '## Work with Joylan',
+  '',
+  `- Open for freelance projects; replies within 24 hours; remote, worldwide.`,
+  `- Send a project enquiry: ${absoluteUrl('/hire')}`,
 ];
 
 const links = () => [
@@ -30,9 +38,12 @@ export const llmsTxt = () =>
     '',
     `- [Home](${absoluteUrl('/')}): interactive 3D portfolio`,
     `- [About](${absoluteUrl('/about')}): bio, experience, education, skills, certifications, FAQ`,
+    `- [Hire](${absoluteUrl('/hire')}): freelance project enquiry form`,
     `- [Projects](${absoluteUrl('/projects')}): all projects`,
     ...PROJECT_ENTRIES.map((p) => `- [${p.title}](${absoluteUrl(p.path)}): ${p.subtext.split('. ')[0]}.`),
     `- [Full detail for LLMs](${absoluteUrl('/llms-full.txt')})`,
+    '',
+    ...hire(),
     '',
     ...links(),
     '',
@@ -45,6 +56,12 @@ export const llmsFullTxt = () =>
     '## What Joylan Dsouza does',
     '',
     ...SERVICES.map((x) => `- ${x.title}: ${x.text}`),
+    '',
+    '## Story',
+    '',
+    ...STORY.map((c) => `- ${c.title} ${c.body.join(' ')}`),
+    '',
+    ...hire(),
     '',
     '## Experience',
     '',
@@ -76,7 +93,7 @@ export const llmsFullTxt = () =>
     '',
     '## FAQ',
     '',
-    ...FAQ.flatMap((f) => [`### ${f.q}`, '', f.a, '']),
+    ...[...FAQ, ...HIRE_FAQ.slice(1)].flatMap((f) => [`### ${f.q}`, '', f.a, '']),
     '## Topics',
     '',
     ALL_KEYWORDS.join(', '),

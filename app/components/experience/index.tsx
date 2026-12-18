@@ -4,6 +4,7 @@ import { usePortalStore } from "@stores";
 import { useRef } from "react";
 import { isMobile } from "react-device-detect";
 import * as THREE from 'three';
+import { post, STORY_DEPTH } from "../../constants/timeline";
 import GridTile from "./GridTile";
 import Projects from "./projects";
 import Work from "./work";
@@ -21,8 +22,8 @@ const Experience = () => {
   };
 
   useFrame((sate, delta) => {
-    const d = data.range(0.8, 0.2);
-    const e = data.range(0.7, 0.2);
+    const d = data.range(...post(0.8, 0.2));
+    const e = data.range(...post(0.7, 0.2));
 
     if (groupRef.current && !isActive) {
       groupRef.current.position.y = d > 0 ? -1 : -30;
@@ -50,7 +51,7 @@ const Experience = () => {
   };
 
   return (
-    <group position={[0, -41.5, 12]} rotation={[-Math.PI / 2, 0 ,-Math.PI / 2]}>
+    <group position={[0, -41.5 + STORY_DEPTH, 12]} rotation={[-Math.PI / 2, 0 ,-Math.PI / 2]}>
       {/* <mesh receiveShadow position={[-5, 0, 0.1]}>
         <planeGeometry args={[10, 5, 1]} />
         <shadowMaterial opacity={0.1} />

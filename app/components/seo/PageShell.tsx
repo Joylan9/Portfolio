@@ -12,6 +12,7 @@ const PageShell = ({ crumbs, children }: { crumbs: Crumb[]; children: React.Reac
         <nav aria-label="Site" className="flex gap-5">
           <Link href="/about" className="hover:text-white">About</Link>
           <Link href="/projects" className="hover:text-white">Projects</Link>
+          <Link href="/hire" className="hover:text-white">Hire</Link>
           <a href={RESUME_PATH} target="_blank" rel="noopener" className="hover:text-white">Resume</a>
         </nav>
       </header>

@@ -84,10 +84,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="overscroll-y-none">
-      <body
-        className={`${soriaFont.variable} ${vercettiFont.variable} font-sans antialiased`}
-      >
+    <html lang="en" className={`${soriaFont.variable} ${vercettiFont.variable} overscroll-y-none`}>
+      <body className="font-sans antialiased">
         {children}
       </body>
       <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID || ''} />

@@ -71,8 +71,17 @@ export const ORG_KEYWORDS = [
   'B.E. CSE', 'VTU', 'SoVir Technologies LLP', 'Sri Venkataramana PU College', 'Don Bosco School',
 ];
 
+// People looking to hire a freelancer.
+export const HIRE_KEYWORDS = [
+  'hire Joylan Dsouza', 'hire full stack developer', 'hire full stack developer Udupi', 'hire full stack developer Mangalore',
+  'hire full stack developer India', 'freelance web developer Udupi', 'freelance web developer Mangalore',
+  'freelance web developer Karnataka', 'freelance full stack developer India', 'freelance Next.js developer',
+  'freelance React developer', 'hire AI developer', 'hire RAG developer', 'smart home developer India',
+  'Home Assistant developer', 'remote full stack developer', 'website developer near me Udupi',
+];
+
 export const ALL_KEYWORDS = [...new Set([
-  ...NAME_KEYWORDS, ...ALIAS_KEYWORDS, ...PORTFOLIO_KEYWORDS, ...ROLE_KEYWORDS, ...LOCAL_KEYWORDS, ...TECH_KEYWORDS, ...PROJECT_KEYWORDS, ...ORG_KEYWORDS,
+  ...NAME_KEYWORDS, ...HIRE_KEYWORDS, ...ALIAS_KEYWORDS, ...PORTFOLIO_KEYWORDS, ...ROLE_KEYWORDS, ...LOCAL_KEYWORDS, ...TECH_KEYWORDS, ...PROJECT_KEYWORDS, ...ORG_KEYWORDS,
 ])];
 
 // Per-page subsets keep each page focused on its own intent.

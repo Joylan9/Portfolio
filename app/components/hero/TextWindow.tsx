@@ -4,13 +4,14 @@ import { Text, useScroll } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import * as THREE from "three";
+import { pre } from "../../constants/timeline";
 
 const TextWindow = () => {
   const data = useScroll();
   const windowRef = useRef<THREE.Group>(null);
 
   useFrame(() => {
-    const c = data.range(0.65, 0.15);
+    const c = data.range(...pre(0.65, 0.15));
 
     if (windowRef.current) {
       windowRef.current.setRotationFromAxisAngle(new THREE.Vector3(0, -1, 0), 0.5 * Math.PI * c);

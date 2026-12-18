@@ -7,6 +7,7 @@ import { useEffect, useRef } from 'react';
 import { isMobile } from 'react-device-detect';
 import * as THREE from 'three';
 import { TriangleGeometry } from './Triangle';
+import { post } from '../../constants/timeline';
 
 interface GridTileProps {
   id: string;
@@ -49,7 +50,7 @@ const GridTile = (props: GridTileProps) => {
   }, []);
 
   useFrame(() => {
-    const d = data.range(0.95, 0.05);
+    const d = data.range(...post(0.95, 0.05));
     if (isMobile && titleRef.current) {
       /* eslint-disable  @typescript-eslint/no-explicit-any */
       (titleRef.current as any).fillOpacity = d;

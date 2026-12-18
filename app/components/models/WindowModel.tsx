@@ -14,6 +14,7 @@ import { useGLTF, useScroll } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import * as THREE from 'three';
+import { pre } from '../../constants/timeline';
 import { GLTF } from 'three-stdlib'
 
 type GLTFResult = GLTF & {
@@ -33,8 +34,8 @@ const WindowModel = (props: Partial<THREE.Object3D>) => {
   const { nodes, materials } = useGLTF('models/window.glb', true) as unknown as GLTFResult
   const data = useScroll();
   useFrame(() => {
-    const b = data.range(0.4, 0.1);
-    const c = data.range(0.5, 0.1);
+    const b = data.range(...pre(0.4, 0.1));
+    const c = data.range(...pre(0.5, 0.1));
 
     if (handleRef.current) {
       handleRef.current.rotation.y = -0.5 * Math.PI * b;

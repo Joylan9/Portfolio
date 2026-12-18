@@ -6,7 +6,7 @@ import { Project } from "../types";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://joylan.dpdns.org').replace(/\/$/, '');
 
 // Bump this when the content changes; used for sitemap lastModified and "Updated" dates.
-export const CONTENT_UPDATED = '2026-12-03';
+export const CONTENT_UPDATED = '2026-12-18';
 
 export const RESUME_PATH = '/Joylan_Dsouza_Resume.pdf';
 
@@ -70,6 +70,26 @@ export const SERVICES = [
   },
 ];
 
+// Freelance questions, shown on /hire and folded into the main FAQ.
+export const HIRE_FAQ = [
+  {
+    q: 'Is Joylan Dsouza available for freelance work?',
+    a: `Yes. ${PERSON.name} is open for freelance projects now: websites, web apps, AI integrations and smart-home / IoT systems. Send the project details through the form at ${SITE_URL}/hire.`,
+  },
+  {
+    q: 'How fast does Joylan reply to project enquiries?',
+    a: 'Joylan replies to every project enquiry within 24 hours.',
+  },
+  {
+    q: 'Does Joylan Dsouza work remotely?',
+    a: 'Yes. He is based in Udupi, Karnataka, India and works remotely with clients worldwide.',
+  },
+  {
+    q: 'What can I hire Joylan Dsouza to build?',
+    a: 'Full-stack websites and web apps (Next.js, React, Node.js, PostgreSQL), AI features such as RAG and agentic workflows over your own data, business portals and dashboards, and smart-home / IoT control with Home Assistant and ESP32.',
+  },
+];
+
 export const FAQ = [
   {
     q: 'Who is Joylan Dsouza?',
@@ -103,9 +123,10 @@ export const FAQ = [
     q: 'Who is JD (Joy) Dsouza, the developer?',
     a: 'JD, Joy and Joyla are short names for Joylan Dsouza, the full-stack software engineer from Udupi, Karnataka (GitHub: Joylan9) who built the Isha · Voltex smart-home platform.',
   },
+  HIRE_FAQ[0],
   {
     q: 'How can I contact Joylan Dsouza?',
-    a: `Connect on LinkedIn, see his code on GitHub (Joylan9) or download his resume from ${SITE_URL}${RESUME_PATH}.`,
+    a: `Use the project form at ${SITE_URL}/hire, connect on LinkedIn, see his code on GitHub (Joylan9) or download his resume from ${SITE_URL}${RESUME_PATH}.`,
   },
 ];
 
