@@ -23,7 +23,10 @@ const Links = ({ links }: { links: { label: string; url: string }[] }) => (
 const HireCta = ({ scrollEl }: { scrollEl: HTMLDivElement }) => {
   const toForm = () => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    scrollEl.scrollTo({ top: scrollEl.scrollHeight, behavior: reduce ? 'auto' : 'smooth' });
+    // The form is a normal section below the 3D scroll.
+    document.getElementById('hire')?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    // Land the 3D scroll at its end too, so scrolling back up shows EXPERIENCE.
+    scrollEl.scrollTo({ top: scrollEl.scrollHeight });
   };
   return (
     <div className="flex flex-col items-start gap-4 whitespace-nowrap">

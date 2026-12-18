@@ -5,8 +5,8 @@
  * ScrollControls scrolls `pages` screens, so the original site (pages=4)
  * scrolled 4 screens. Its hero + window part keeps its exact
  * pacing (`pre`), the story is inserted after it, and Experience + footer
- * keep their original pacing after the story (`post`). The hire form is the
- * last screen.
+ * keep their original pacing after the story (`post`). The hire form is a
+ * normal page section below the canvas (the page scrolls on into it).
  */
 
 const OLD_SCREENS = 4;
@@ -15,8 +15,7 @@ const CUT = 0.8;
 
 export const STORY_START = CUT * OLD_SCREENS; // 3.2
 export const STORY_SCREENS = 7;
-export const FORM_SCREENS = 1;
-export const TOTAL_SCREENS = OLD_SCREENS + STORY_SCREENS + FORM_SCREENS; // 12
+export const TOTAL_SCREENS = OLD_SCREENS + STORY_SCREENS; // 11
 /** drei ScrollControls pages (scroll length = pages screens). */
 export const PAGES = TOTAL_SCREENS;
 
@@ -84,5 +83,3 @@ export const cameraY = (offset: number) => {
   return KEYS[KEYS.length - 1][1];
 };
 
-/** Screen where the hire form section starts (top of the last screen). */
-export const FORM_SCREEN = TOTAL_SCREENS;

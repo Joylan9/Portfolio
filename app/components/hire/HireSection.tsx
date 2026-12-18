@@ -1,5 +1,5 @@
 import { HIRE } from "../../constants/story";
-import { PERSON } from "../../lib/site";
+import { PERSON, RESUME_PATH } from "../../lib/site";
 import HireForm from "./HireForm";
 
 /**
@@ -23,8 +23,8 @@ const HireSection = ({ as: Heading = 'h2', idPrefix, className = 'px-6 md:px-12 
         {HIRE.trust.map((t) => <li key={t}>{t}</li>)}
       </ul>
       <p className="mt-8 flex flex-wrap gap-x-6 text-[15px]">
-        {PERSON.links.filter((l) => /linkedin|github/i.test(l.name)).map((l) => (
-          <a key={l.name} href={l.url} target="_blank" rel="me noopener"
+        {[...PERSON.links, { name: 'Resume', url: RESUME_PATH }].map((l) => (
+          <a key={l.name} href={l.url} target="_blank" rel={l.name === 'Resume' ? 'noopener' : 'me noopener'}
             className="inline-flex min-h-11 items-center text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
             {l.name}
           </a>

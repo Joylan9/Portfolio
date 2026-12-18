@@ -2,10 +2,13 @@
 
 import { useRef, useState } from "react";
 
+import { CountryCode } from "libphonenumber-js/min";
+
 import { HIRE } from "../../constants/story";
+import PhoneField, { getCountryList, toInternational } from "./PhoneField";
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
-type Field = 'name' | 'email' | 'need' | 'details';
+type Field = 'name' | 'email' | 'phone' | 'need';
 type Errors = Partial<Record<Field, string>>;
 
 const ENDPOINT = 'https://api.web3forms.com/submit';
@@ -23,11 +26,16 @@ const validate = (data: FormData): Errors => {
   const e: Errors = {};
   const name = String(data.get('name') ?? '').trim();
   const email = String(data.get('email') ?? '').trim();
-  const details = String(data.get('details') ?? '').trim();
+  const phone = String(data.get('phone') ?? '').trim();
+  const country = String(data.get('country') ?? 'IN') as CountryCode;
   if (name.length < 2) e.name = 'Please enter your name.';
   if (!EMAIL_RE.test(email)) e.email = 'Please enter a valid email so I can reply.';
+  if (!phone) e.phone = 'Please enter your phone number.';
+  else if (!toInternational(country, phone)) {
+    const c = getCountryList().find((x) => x.code === country);
+    e.phone = `That does not look like a valid ${c?.name ?? ''} number. Check the country code and digits.`;
+  }
   if (!data.get('need')) e.need = 'Pick what you need, even roughly.';
-  if (details.length < 10) e.details = 'A sentence or two about the project helps me reply properly.';
   return e;
 };
 
@@ -64,6 +72,8 @@ const HireForm = ({ idPrefix = 'hire' }: { idPrefix?: string }) => {
       return;
     }
 
+    const country = String(data.get('country')) as CountryCode;
+    const countryName = getCountryList().find((c) => c.code === country)?.name ?? country;
     setStatus('sending');
     try {
       const res = await fetch(ENDPOINT, {
@@ -75,9 +85,11 @@ const HireForm = ({ idPrefix = 'hire' }: { idPrefix?: string }) => {
           from_name: 'joylan.dpdns.org',
           name: data.get('name'),
           email: data.get('email'),
+          phone: toInternational(country, String(data.get('phone'))),
+          country: countryName,
           need: data.get('need'),
           timeline: data.get('timeline') || 'Not given',
-          details: data.get('details'),
+          details: String(data.get('details') ?? '').trim() || 'Not given',
           botcheck: false,
         }),
       });
@@ -126,6 +138,9 @@ const HireForm = ({ idPrefix = 'hire' }: { idPrefix?: string }) => {
         </div>
       </div>
 
+      <PhoneField id={id('phone')} name="phone" countryName="country" errorId={id('phone-err')}
+        error={errors.phone} inputClass={inputClass} />
+
       <fieldset aria-describedby={errors.need ? id('need-err') : undefined}>
         <legend className="text-[15px] text-white/85">What do you need?</legend>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -152,12 +167,12 @@ const HireForm = ({ idPrefix = 'hire' }: { idPrefix?: string }) => {
       </fieldset>
 
       <div>
-        <label htmlFor={id('details')} className="text-[15px] text-white/85">Tell me about the project</label>
-        <textarea id={id('details')} name="details" rows={4} required
+        <label htmlFor={id('details')} className="text-[15px] text-white/85">
+          Tell me about the project <span className="text-white/50">(optional)</span>
+        </label>
+        <textarea id={id('details')} name="details" rows={4}
           placeholder="What are you building, who is it for, and what does done look like?"
-          aria-invalid={!!errors.details} aria-describedby={errors.details ? id('details-err') : undefined}
           className={`${inputClass} resize-y`} />
-        <ErrorText id={id('details-err')} text={errors.details} />
       </div>
 
       {/* Honeypot, hidden from people and screen readers. */}
